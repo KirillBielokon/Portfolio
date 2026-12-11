@@ -123,3 +123,46 @@ test("Forma demo is linked from the studies", async ({ page }) => {
   await open(page);
   await expect(page.locator('a.study[href="/demo/forma/"]')).toBeVisible();
 });
+
+test("Groom concept reel waits off screen, then plays muted and looping", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await open(page);
+  const video = page.locator("video[data-autoplay]");
+  await expect(video).toHaveAttribute("poster", "/video/groom-concept.jpg");
+  expect(await video.evaluate((v) => v.paused)).toBe(true);
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(() => video.evaluate((v) => !v.paused && v.currentTime > 0)).toBe(true);
+  expect(await video.evaluate((v) => [v.muted, v.loop, v.playsInline])).toEqual([true, true, true]);
+  const box = await video.boundingBox();
+  expect(Math.abs(box.width / box.height - 9 / 16)).toBeLessThan(0.02);
+  // Scrolling past it pauses it again.
+  await page.locator("#contatti").scrollIntoViewIfNeeded();
+  await expect.poll(() => video.evaluate((v) => v.paused)).toBe(true);
+});
+
+test("services, brief options and footer links match the offer", async ({ page }) => {
+  await open(page);
+  await expect(page.locator(".svc h3")).toHaveText([
+    "Siti web e landing page",
+    "Gestionali e software su misura",
+    "Video e contenuti social",
+    "LinkedIn per aziende B2B",
+    "Cura dopo il lancio",
+  ]);
+  const tipi = await page.locator('input[name="tipo"]').evaluateAll((els) => els.map((e) => e.value));
+  expect(tipi).toEqual(["Sito web", "Landing page", "Gestionale su misura", "Video e contenuti", "LinkedIn per aziende", "Altro"]);
+  const links = await page.locator(".footer__links a").evaluateAll((els) =>
+    els.map((a) => [a.textContent.trim(), a.getAttribute("href"), a.target, a.rel]),
+  );
+  expect(links.slice(0, 4)).toEqual([
+    ["Instagram", "https://www.instagram.com/kirillbielokon.studio/", "_blank", "noopener noreferrer"],
+    ["LinkedIn", "https://www.linkedin.com/in/kirillbielokon/", "_blank", "noopener noreferrer"],
+    ["Email", "mailto:kirillbielokon@gmail.com", "", ""],
+    ["GitHub", "https://github.com/KirillBielokon", "_blank", "noopener noreferrer"],
+  ]);
+  for (const a of await page.locator('a[target="_blank"]').all()) {
+    await expect(a).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await expect(page).toHaveTitle("Kirill Bielokon · Siti web, video e software su misura · Benevento");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://kirillbielokon.com/social-preview.png");
+});

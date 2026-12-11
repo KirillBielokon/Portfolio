@@ -147,6 +147,29 @@ document.querySelectorAll("[data-spot]").forEach((card) => {
   });
 });
 
+/* ---------- Video: play only while on screen ----------
+   No `autoplay` attribute in the HTML, otherwise the browser would start
+   downloading and playing the reel before it is visible. With "riduci
+   movimento" the video does not start by itself: the controls are shown. */
+document.querySelectorAll("video[data-autoplay]").forEach((video) => {
+  video.muted = true;
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    video.controls = true;
+    return;
+  }
+  new IntersectionObserver(
+    ([en]) => {
+      if (en.isIntersecting) {
+        video.autoplay = true;
+        video.play().catch(() => (video.controls = true));
+      } else {
+        video.pause();
+      }
+    },
+    { threshold: 0.25 },
+  ).observe(video);
+});
+
 /* ---------- FAQ: one open at a time ---------- */
 const qas = document.querySelectorAll(".qa");
 qas.forEach((d) =>

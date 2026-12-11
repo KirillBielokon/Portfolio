@@ -1,6 +1,6 @@
 # Kirill Bielokon — Siti web e software su misura
 
-Portfolio in italiano: siti web, landing page, gestionali su misura e social media. Pubblicato con GitHub Pages su **https://kirillbielokon.com/**; IONOS gestisce il dominio. DNS, custom domain e HTTPS sono già configurati: gli aggiornamenti del sito non richiedono interventi sul dominio.
+Portfolio in italiano: siti web, landing page, gestionali su misura, video e contenuti social, LinkedIn per aziende B2B. Pubblicato con GitHub Pages su **https://kirillbielokon.com/**; IONOS gestisce il dominio. DNS, custom domain e HTTPS sono già configurati: gli aggiornamenti del sito non richiedono interventi sul dominio.
 
 ## Sviluppo
 
@@ -20,7 +20,7 @@ npm run build
 npm test
 ```
 
-I 21 test Playwright avviano la preview di produzione sulla porta 4173. Verificano contenuti leggibili senza JavaScript, layout a 320/390/768/1024/1440 px senza scroll orizzontale, immagini, navigazione, menu mobile, FAQ, movimento ridotto e brief WhatsApp. Coprono anche la demo Forma: navigazione, cronologia e refresh, filtri, gallerie, menu mobile e form locale senza invii esterni. Usano `/usr/bin/chromium` se disponibile; altrove impostare `CHROMIUM_PATH` o installare il browser Playwright.
+I 23 test Playwright avviano la preview di produzione sulla porta 4173. Verificano contenuti leggibili senza JavaScript, layout a 320/390/768/1024/1440 px senza scroll orizzontale, immagini, navigazione, menu mobile, FAQ, movimento ridotto e brief WhatsApp. Coprono anche la demo Forma: navigazione, cronologia e refresh, filtri, gallerie, menu mobile e form locale senza invii esterni. Usano `/usr/bin/chromium` se disponibile; altrove impostare `CHROMIUM_PATH` o installare il browser Playwright. Il test del video richiede un browser che riproduca H.264: sul Mac funziona `CHROMIUM_PATH="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" npm test`.
 
 ## Architettura (studio-05, novembre 2026)
 
@@ -31,6 +31,13 @@ Pagina **statica** (`index.html`): tutti i testi sono nell'HTML, quindi Google l
 - `src/site.js`: comparsa al scroll, inclinazione 3D della scena in apertura, menu mobile, FAQ, pulsante WhatsApp flottante e brief che prepara il messaggio per WhatsApp o email (nessun dato salvato o inviato dal sito). Rispetta “riduci movimento”.
 - `public/images/lavori/`: schermate WebP del gestionale Studio, con soli dati di prova.
 - `public/images/*.svg`: concept degli studi personali (Forma, Aether, Campo).
+- `public/video/groom-concept.mp4` e `.jpg`: reel verticale del caso “Groom concept” e il suo poster. Il video parte solo quando è sullo schermo (`video[data-autoplay]` in `src/site.js`); con “riduci movimento” mostra i controlli. Per rigenerarli dall'originale:
+
+  ```sh
+  ffmpeg -i "Groom concept - reel FINALE.mp4" -an -vf "scale=720:1280:flags=lanczos,format=yuv420p" \
+    -c:v libx264 -profile:v high -preset slow -crf 24 -maxrate 2800k -bufsize 5600k -movflags +faststart public/video/groom-concept.mp4
+  ffmpeg -ss 10 -i "Groom concept - reel FINALE.mp4" -frames:v 1 -vf "scale=720:1280" -q:v 4 public/video/groom-concept.jpg
+  ```
 
 ### Statistiche visite
 

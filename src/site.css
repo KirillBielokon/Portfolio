@@ -760,6 +760,12 @@ em {
 .work .section-lead {
   color: var(--night-muted);
 }
+.section-note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--night-muted);
+  max-width: 600px;
+}
 .work .device {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08),
@@ -906,6 +912,26 @@ em {
   }
 }
 
+/* Video case: vertical 9:16 reel in the phone frame */
+.case__reel {
+  justify-self: center;
+  width: min(100%, 340px);
+}
+.case__reel video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  height: auto;
+  object-fit: cover;
+  background: #111;
+  border-radius: clamp(10px, 2vw, 24px);
+}
+@media (max-width: 960px) {
+  .case__reel {
+    width: min(72vw, 300px);
+  }
+}
+
 /* Studies */
 .studies {
   padding-top: clamp(48px, 6vw, 80px);
@@ -993,6 +1019,9 @@ a.study:hover .study__img img {
 }
 .study__link--muted {
   color: var(--night-muted);
+}
+.study__tags {
+  margin-top: 8px;
 }
 @media (max-width: 860px) {
   .studies__grid {
@@ -1093,6 +1122,23 @@ a.study:hover .study__img img {
 @media (max-width: 760px) {
   .svc-grid {
     grid-template-columns: 1fr;
+  }
+}
+/* Five cards: 01–02 large on the first row, 03–05 on the second. */
+@media (min-width: 1100px) {
+  .svc-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .svc {
+    grid-column: span 2;
+  }
+  .svc:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  .svc:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1522,7 +1568,8 @@ a.study:hover .study__img img {
 }
 .footer__links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 10px 20px;
 }
 .footer__links a {
   text-decoration: none;
