@@ -912,6 +912,14 @@ em {
   }
 }
 
+/* Graphic case: 16:10 mockup, no browser bar */
+.case__poster img {
+  display: block;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+}
+
 /* Video case: vertical 9:16 reel in the phone frame */
 .case__reel {
   justify-self: center;

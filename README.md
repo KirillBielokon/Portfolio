@@ -20,7 +20,7 @@ npm run build
 npm test
 ```
 
-I 23 test Playwright avviano la preview di produzione sulla porta 4173. Verificano contenuti leggibili senza JavaScript, layout a 320/390/768/1024/1440 px senza scroll orizzontale, immagini, navigazione, menu mobile, FAQ, movimento ridotto e brief WhatsApp. Coprono anche la demo Forma: navigazione, cronologia e refresh, filtri, gallerie, menu mobile e form locale senza invii esterni. Usano `/usr/bin/chromium` se disponibile; altrove impostare `CHROMIUM_PATH` o installare il browser Playwright. Il test del video richiede un browser che riproduca H.264: sul Mac funziona `CHROMIUM_PATH="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" npm test`.
+I 24 test Playwright avviano la preview di produzione sulla porta 4173. Verificano contenuti leggibili senza JavaScript, layout a 320/390/768/1024/1440 px senza scroll orizzontale, immagini, navigazione, menu mobile, FAQ, movimento ridotto e brief WhatsApp. Coprono anche la demo Forma: navigazione, cronologia e refresh, filtri, gallerie, menu mobile e form locale senza invii esterni. Usano `/usr/bin/chromium` se disponibile; altrove impostare `CHROMIUM_PATH` o installare il browser Playwright. Il test del video richiede un browser che riproduca H.264: sul Mac funziona `CHROMIUM_PATH="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" npm test`.
 
 ## Architettura (studio-05, novembre 2026)
 
@@ -29,7 +29,7 @@ Pagina **statica** (`index.html`): tutti i testi sono nell'HTML, quindi Google l
 - `index.html`: contenuti, meta SEO, Open Graph e dati strutturati `ProfessionalService` (JSON-LD).
 - `src/site.css`: carta + inchiostro + un accento elettrico (`--accent`). Font Geist, Geist Mono e Instrument Serif corsivo, tutti locali.
 - `src/site.js`: comparsa al scroll, inclinazione 3D della scena in apertura, menu mobile, FAQ, pulsante WhatsApp flottante e brief che prepara il messaggio per WhatsApp o email (nessun dato salvato o inviato dal sito). Rispetta “riduci movimento”.
-- `public/images/lavori/`: schermate WebP del gestionale Studio, con soli dati di prova.
+- `public/images/lavori/`: schermate WebP del gestionale Studio, con soli dati di prova, e il mockup della locandina CRAL per Charter Barche Napoli (`locandina-cral-960/1600.webp`, da `portfolio-mockup-1600x1000.png` con `cwebp -q 85`).
 - `public/images/*.svg`: concept degli studi personali (Forma, Aether, Campo).
 - `public/video/groom-concept.mp4` e `.jpg`: reel verticale del caso “Groom concept” e il suo poster. Il video parte solo quando è sullo schermo (`video[data-autoplay]` in `src/site.js`); con “riduci movimento” mostra i controlli. Per rigenerarli dall'originale:
 

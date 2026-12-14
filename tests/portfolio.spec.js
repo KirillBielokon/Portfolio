@@ -124,6 +124,22 @@ test("Forma demo is linked from the studies", async ({ page }) => {
   await expect(page.locator('a.study[href="/demo/forma/"]')).toBeVisible();
 });
 
+test("CRAL poster is the first case, marked as client work, at 16:10", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await open(page);
+  const first = page.locator("#lavori .case").first();
+  await expect(first.locator(".case__title")).toHaveText("Locandina convenzione CRAL");
+  await expect(first.locator(".status")).toHaveText("Lavoro per un cliente");
+  await expect(first.locator(".tags li", { hasText: "Concept" })).toHaveCount(0);
+  await expect(page.locator("#lavori .case__num")).toHaveText(["01", "02", "03"]);
+  const img = first.locator(".case__poster img");
+  await expect(img).toHaveAttribute("loading", "lazy");
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
+  const box = await img.boundingBox();
+  expect(Math.abs(box.width / box.height - 16 / 10)).toBeLessThan(0.02);
+});
+
 test("Groom concept reel waits off screen, then plays muted and looping", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await open(page);
